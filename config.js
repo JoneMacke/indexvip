@@ -33,8 +33,8 @@ const site = {
     { id: 'claude-opus', name: 'Claude Opus', provider: 'Anthropic', icon: 'anthropic' },
     { id: 'gemini-pro', name: 'Gemini Pro', provider: 'Google', icon: 'gemini' },
     { id: 'deepseek-flash', name: 'DeepSeek Flash', provider: 'DeepSeek', icon: 'deepseek' },
-    { id: 'grok-3', name: 'Grok', provider: 'xAI' },
-    { id: 'kimi-k2', name: 'Kimi', provider: 'Moonshot AI' }
+    { id: 'grok-3', name: 'Grok', provider: 'xAI', icon: 'grok' },
+    { id: 'kimi-k2', name: 'Kimi', provider: 'Moonshot AI', icon: 'kimi' }
   ],
   catalogUrl: ''
 };

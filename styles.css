@@ -34,7 +34,7 @@ svg {width:18px;height:18px;flex:none}
 svg[viewBox="0 0 24 24"] {fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 img {display:block;object-fit:contain;width:28px;height:28px;flex:none}
 img[data-icon=openai] {background:#151515;border-radius:50%;transform:scale(1.15)}
-[data-theme=dark] img:is([data-icon=anthropic],[data-icon=opencode],[data-icon=hermes],[data-icon=pi],[data-icon=openai]) {filter:invert(1)}
+[data-theme=dark] img:is([data-icon=anthropic],[data-icon=opencode],[data-icon=hermes],[data-icon=pi],[data-icon=openai],[data-icon=grok]) {filter:invert(1)}
 h1,h2,h3,p,pre {margin:0}
 p {color:var(--muted)}
 .wrap {width:min(1120px,92%);margin-inline:auto}

@@ -84,6 +84,17 @@ test('embedded documents use one Chinese language and hide duplicate site naviga
   assert.match(styles, /\.iframe-embed body \{overflow-x:hidden\}/);
 });
 
+test('featured model cards resolve bundled provider logos', () => {
+  const site = vm.runInNewContext(`${read('config.js')}\nsite`);
+  const icons = vm.runInNewContext(`${read('icons.js')}\nicons`);
+  for (const [id, icon] of [['deepseek-flash','deepseek'], ['grok-3','grok'], ['kimi-k2','kimi']]) {
+    const model = site.models.find(item => item.id === id);
+    assert.equal(model?.icon, icon);
+    assert.ok(icons[icon]);
+    assert.ok(fs.existsSync(new URL(icons[icon], import.meta.url)));
+  }
+});
+
 test('release is one self-contained HTML file with valid scripts', () => {
   const html = read('dist/index.html');
   assert.doesNotMatch(html, /<script src=|<link rel="stylesheet"|assets\/icons\/|example\.com\/shop/);
