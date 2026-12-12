@@ -14,8 +14,8 @@
   const text = {
     zh: {
       ...site.hero.zh,
-      start:'快速接入', browse:'浏览模型', catalog:'模型目录', guide:'接入指南', faq:'常见问题', console:'获取密钥',
-      pricing:'查看模型价格', docs:'接入文档', shop:'商城', support:'联系支持', status:'服务状态', top:'返回顶部 ↑',
+      start:'快速接入', browse:'自助商城', catalog:'模型目录', guide:'接入指南', faq:'常见问题', console:'获取密钥',
+      pricing:'查看模型价格', docs:'接入文档', shop:'自助商城', support:'联系支持', status:'服务状态', top:'返回顶部 ↑',
       note:'选择模型，查看对应的调用示例。可用范围和价格以主站分组为准。',
       demo:'以下为示例模型。选择一张卡片，即可预览对应的接入代码。',
       step1:'创建 API 密钥', keyHelp:'在主站控制台创建令牌，将它保存到本地环境变量 API_KEY。请勿在网页中填写密钥。',
@@ -31,7 +31,7 @@
     },
     en: {
       ...site.hero.en,
-      start:'Quickstart', browse:'Models', catalog:'Model catalog', guide:'Setup guide', faq:'FAQ', console:'Get API key',
+      start:'Quickstart', browse:'Self-service shop', catalog:'Model catalog', guide:'Setup guide', faq:'FAQ', console:'Get API key',
       pricing:'Model pricing', docs:'Documentation', shop:'Shop', support:'Support', status:'Service status', top:'Back to top ↑',
       note:'Select a model to generate an example. Access and pricing depend on your account group.',
       demo:'These are example models. Select a card to preview the setup code.',

@@ -54,7 +54,7 @@ test('peach site accepts the New API parent origin and resolves host links safel
     mainUrl:'https://new.lume.qzz.io/',
     parentOrigins:['https://new.lume.qzz.io'],
     apiBase:'',
-    paths:{tokens:'keys', pricing:'pricing', docs:'https://docs.newapi.pro/'}
+    paths:{tokens:'keys', login:'sign-in', pricing:'pricing', docs:'pricing', shop:'console/topup'}
   };
   const s = resolveSite(peach, '');
   assert.equal(s.endpoint, 'https://new.lume.qzz.io/v1');
@@ -63,8 +63,12 @@ test('peach site accepts the New API parent origin and resolves host links safel
   assert.equal(s.link('tokens').target, '_top');
   assert.equal(s.link('pricing').href, 'https://new.lume.qzz.io/pricing');
   assert.equal(s.link('pricing').target, '_top');
-  assert.equal(s.link('docs').href, 'https://docs.newapi.pro/');
-  assert.equal(s.link('docs').target, '_blank');
+  assert.equal(s.link('login').href, 'https://new.lume.qzz.io/sign-in');
+  assert.equal(s.link('login').target, '_top');
+  assert.equal(s.link('shop').href, 'https://new.lume.qzz.io/console/topup');
+  assert.equal(s.link('shop').target, '_top');
+  assert.equal(s.link('docs').href, 'https://new.lume.qzz.io/pricing');
+  assert.equal(s.link('docs').target, '_top');
 });
 
 test('embedded documents use one Chinese language and hide duplicate site navigation', () => {

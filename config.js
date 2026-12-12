@@ -13,8 +13,8 @@ const site = {
     en: {title: 'Move every AI call', accent: 'one step faster', intro: 'One interface for mainstream models and compatible channels.'}
   },
   paths: {
-    tokens: 'keys', pricing: 'pricing',
-    docs: 'https://docs.newapi.pro/', shop: '', support: '', status: ''
+    tokens: 'keys', login: 'sign-in', pricing: 'pricing',
+    docs: 'pricing', shop: 'console/topup', support: '', status: ''
   },
   show: { catalog: true, tools: true, faq: true },
   clients: [
@@ -32,7 +32,9 @@ const site = {
     { id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', provider: 'OpenAI', icon: 'openai' },
     { id: 'claude-opus', name: 'Claude Opus', provider: 'Anthropic', icon: 'anthropic' },
     { id: 'gemini-pro', name: 'Gemini Pro', provider: 'Google', icon: 'gemini' },
-    { id: 'deepseek-flash', name: 'DeepSeek Flash', provider: 'DeepSeek', icon: 'deepseek' }
+    { id: 'deepseek-flash', name: 'DeepSeek Flash', provider: 'DeepSeek', icon: 'deepseek' },
+    { id: 'grok-3', name: 'Grok', provider: 'xAI' },
+    { id: 'kimi-k2', name: 'Kimi', provider: 'Moonshot AI' }
   ],
   catalogUrl: ''
 };
