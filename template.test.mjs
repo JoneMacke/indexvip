@@ -48,9 +48,42 @@ test('every example follows the selected model and uses an environment key', () 
   }
 });
 
+test('peach site accepts the New API parent origin and resolves host links safely', () => {
+  const peach = {
+    ...base,
+    mainUrl:'https://new.lume.qzz.io/',
+    parentOrigins:['https://new.lume.qzz.io'],
+    apiBase:'',
+    paths:{tokens:'keys', pricing:'pricing', docs:'https://docs.newapi.pro/'}
+  };
+  const s = resolveSite(peach, '');
+  assert.equal(s.endpoint, 'https://new.lume.qzz.io/v1');
+  assert.deepEqual([...s.origins], ['https://new.lume.qzz.io']);
+  assert.equal(s.link('tokens').href, 'https://new.lume.qzz.io/keys');
+  assert.equal(s.link('tokens').target, '_top');
+  assert.equal(s.link('pricing').href, 'https://new.lume.qzz.io/pricing');
+  assert.equal(s.link('pricing').target, '_top');
+  assert.equal(s.link('docs').href, 'https://docs.newapi.pro/');
+  assert.equal(s.link('docs').target, '_blank');
+});
+
+test('embedded documents use one Chinese language and hide duplicate site navigation', () => {
+  const source = read('script.js');
+  const styles = read('styles.css');
+  const html = read('index.html');
+  assert.match(source, /window\.parent !== window/);
+  assert.match(source, /root\.classList\.add\('iframe-embed'\)/);
+  assert.match(source, /const lang = 'zh'/);
+  assert.doesNotMatch(source, /data\.lang/);
+  assert.doesNotMatch(html, /id="language"/);
+  assert.match(styles, /\.embedded header \{display:none\}/);
+  assert.match(styles, /\.iframe-embed body \{overflow-x:hidden\}/);
+});
+
 test('release is one self-contained HTML file with valid scripts', () => {
   const html = read('dist/index.html');
-  assert.doesNotMatch(html, /<script src=|<link rel="stylesheet"|assets\/icons\/|example.com\/shop|new\.lume\./);
+  assert.doesNotMatch(html, /<script src=|<link rel="stylesheet"|assets\/icons\/|example\.com\/shop/);
+  assert.match(html,/new\.lume\.qzz\.io/);
   assert.match(html,/data:image\/svg\+xml;base64,/);
   const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), match => match[1]);
   assert.ok(scripts.length > 0);

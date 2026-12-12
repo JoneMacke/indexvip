@@ -6,6 +6,7 @@
   const root = document.documentElement;
   const embedded = window.parent !== window;
   root.classList.toggle('embedded', embedded);
+  if (embedded) root.classList.add('iframe-embed');
   root.style.setProperty('--accent', site.accent);
   all('svg:not([viewBox])').forEach(svg => svg.setAttribute('viewBox', '0 0 24 24'));
   all('[data-brand]').forEach(el => el.textContent = site.name);
@@ -20,7 +21,7 @@
       step1:'创建 API 密钥', keyHelp:'在主站控制台创建令牌，将它保存到本地环境变量 API_KEY。请勿在网页中填写密钥。',
       create:'前往令牌管理', step2:'确认接口地址', step3:'选择模型 ID', copy:'复制', copied:'已复制',
       manual:'内容已选中，请手动复制', unavailable:'请长按或选中内容复制', placeholder:'示例地址，使用前请替换为你的 API 地址。',
-      theme:'切换明暗主题', language:'Switch to English', copyBase:'复制接口地址',
+      theme:'切换明暗主题', copyBase:'复制接口地址',
       questions:[
         ['在哪里获取 API 密钥？','登录主站，进入控制台的令牌管理，按需要选择分组并创建令牌。请将密钥保存在安全的位置，不要发到聊天群或提交到代码仓库。'],
         ['为什么提示模型不可用？','请核对模型 ID、令牌所属分组和接口类型。相同模型在不同分组的权限可能不同，示例名称不代表账号已经开通。'],
@@ -37,7 +38,7 @@
       step1:'Create an API key',keyHelp:'Create a token in the dashboard and save it locally as API_KEY. Never paste your key into this page.',
       create:'Manage tokens',step2:'Check your endpoint',step3:'Choose a model ID',copy:'Copy',copied:'Copied',
       manual:'Text selected. Copy it manually.',unavailable:'Select or long-press the text to copy it.',placeholder:'Replace the example URL with your API endpoint.',
-      theme:'Toggle color theme',language:'切换到中文',copyBase:'Copy endpoint',
+      theme:'Toggle color theme', copyBase:'Copy endpoint',
       questions:[
         ['Where do I get an API key?','Sign in to the dashboard and create a token for your group. Keep it private and out of chat messages and source control.'],
         ['Why is a model unavailable?','Check the exact model ID, token group and API protocol. A sample model may not be enabled for your account.'],
@@ -46,7 +47,7 @@
       ]
     }
   };
-  let lang = site.language === 'en' ? 'en' : 'zh';
+  const lang = 'zh';
   const t = key => text[lang][key];
   const element = (tag, label, className) => {
     const node = document.createElement(tag);
@@ -68,16 +69,11 @@
     theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme();
   };
-  $('#language').onclick = () => translate(lang === 'zh' ? 'en' : 'zh');
   window.addEventListener('message', ({source, origin, data}) => {
     if (!embedded || source !== window.parent || !origins.has(origin) || !data) return;
     if (['light','dark','auto'].includes(data.themeMode)) {
       theme = data.themeMode;
       applyTheme();
-    }
-    if (typeof data.lang === 'string') {
-      const locale = data.lang.toLowerCase().split(/[-_]/)[0];
-      translate(locale === 'zh' ? 'zh' : 'en');
     }
   });
 
@@ -193,14 +189,11 @@
     $('#hint').textContent = (endpoint ? '' : t('placeholder') + ' ') + example.hint;
     all('#tabs button').forEach((button,index) => button.setAttribute('aria-pressed', String(tabs[index] === tab)));
   }
-  function translate(locale) {
-    lang = locale;
-    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  function translate() {
+    root.lang = 'zh-CN';
     document.title = `${site.name} · ${t('title')}${t('accent')}`;
     $('#model-note').dataset.text = endpoint ? 'note' : 'demo';
     all('[data-text]').forEach(el => el.textContent = t(el.dataset.text));
-    $('#language span').textContent = lang === 'zh' ? 'EN' : '中文';
-    $('#language').setAttribute('aria-label',t('language'));
     $('#theme').setAttribute('aria-label',t('theme'));
     $('[data-copy="base"]').setAttribute('aria-label',t('copyBase'));
     const questions = $('#questions');
@@ -241,7 +234,7 @@
   });
   applyTheme();
   renderCatalog();
-  translate(lang);
+  translate();
   if (feed) {
     fetch(feed, {credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(5000)})
       .then(response => response.ok ? response.json() : [])

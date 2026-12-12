@@ -64,6 +64,14 @@ nav a:hover,footer a:hover,.text-link:hover,.controls button:hover {color:var(--
 .hero {text-align:center; padding-top:clamp(54px,6vw,92px);overflow:clip}
 .embedded header {display:none}
 .embedded .hero {padding-top:clamp(48px,8vh,88px)}
+.iframe-embed {scroll-behavior:auto; scroll-padding-top:12px}
+.iframe-embed body {overflow-x:hidden}
+.iframe-embed .wrap {width:min(1120px,calc(100% - 40px))}
+.iframe-embed .hero {padding-bottom:40px}
+.iframe-embed .stage {padding-block:24px 40px}
+.iframe-embed .block {padding-block:48px 56px}
+.iframe-embed footer {padding-bottom:24px}
+.iframe-embed [id] {scroll-margin-top:12px}
 .eyebrow {justify-content:center;gap:9px;font:600 12px/1.3 var(--mono);letter-spacing:.12em;color:var(--muted)}
 .eyebrow span {font:700 15px Arial,sans-serif;letter-spacing:-.025em;color:var(--ink);overflow-wrap:anywhere}
 .eyebrow svg {color:var(--accent);width:22px;height:22px}
@@ -197,25 +205,23 @@ footer svg {max-width:28px}
   <script>
 // 唯一的站点配置入口。全部内容公开，切勿填写密钥。修改后运行 npm run build。
 const site = {
-  name: 'ModelHub',
+  name: '桃子',
   // New API 主站根地址（不是模板地址）。留空时相对路径入口隐藏。
-  mainUrl: '',
-  apiBase: '', // 留空时使用主站下的 /v1；也可指定独立的 API 地址，包含 /v1
-  parentOrigins: [], // 额外允许同步主题和语言的主站 origin，含协议和端口
-  language: 'zh', // zh / en
-  theme: 'auto', // auto / light / dark
-  accent: '#ed592f',
-  // 自定义标题、强调文字和副标题。请保留中英文两组字段。
+  mainUrl: 'https://new.lume.qzz.io/',
+  apiBase: '', // 使用桃子站点下的 /v1
+  parentOrigins: ['https://new.lume.qzz.io'],
+  language: 'zh',
+  theme: 'auto',
+  accent: '#f06d54',
   hero: {
-    zh: {title: '一个接口，', accent: '连接多种模型', intro: '沿用现有的 SDK 和开发工具。配置接口地址和密钥，通过模型 ID 切换服务。'},
-    en: {title: 'One API, ', accent: 'many models', intro: 'Keep your SDK and tools. Set your endpoint and key, then switch models by ID.'}
+    zh: {title: '让每一次智能调用', accent: '都快人一步', intro: '一个接口连接主流模型与兼容渠道，按需使用模型服务。'},
+    en: {title: 'Move every AI call', accent: 'one step faster', intro: 'One interface for mainstream models and compatible channels.'}
   },
   paths: {
-    tokens: 'keys', pricing: 'pricing', // 旧版令牌页可换成 'console/token'
-    docs: '', shop: '', support: '', status: '' // 可选：主站相对路径或完整 HTTPS 链接
+    tokens: 'keys', pricing: 'pricing',
+    docs: 'https://docs.newapi.pro/', shop: '', support: '', status: ''
   },
   show: { catalog: true, tools: true, faq: true },
-  // 流转图每侧 3 个节点，icon 为 icons.js 中的键。tab 对应示例名称，留空时只展示。
   clients: [
     { name:'Codex', icon:'codex', tab:'Codex' },
     { name:'Claude Code', icon:'claudecode', tab:'Claude Code' },
@@ -226,13 +232,13 @@ const site = {
     { name:'Anthropic', icon:'anthropic', provider:'Anthropic' },
     { name:'Gemini', icon:'gemini', provider:'Google' }
   ],
-  // 仅展示配置的对话模型，不推断实际权限。请替换为主站分组可用的准确 ID。
+  // 仅用于首页展示，不代表匿名访客对这些模型拥有权限。
   models: [
-    { id: 'gpt-5', name: 'GPT-5', provider: 'OpenAI', icon: 'openai' },
+    { id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', provider: 'OpenAI', icon: 'openai' },
     { id: 'claude-opus', name: 'Claude Opus', provider: 'Anthropic', icon: 'anthropic' },
-    { id: 'gemini-pro', name: 'Gemini Pro', provider: 'Google', icon: 'gemini' }
+    { id: 'gemini-pro', name: 'Gemini Pro', provider: 'Google', icon: 'gemini' },
+    { id: 'deepseek-flash', name: 'DeepSeek Flash', provider: 'DeepSeek', icon: 'deepseek' }
   ],
-  // 可选：自有公开模型清单（JSON 数组，字段同 models），失败时回退到上面的配置。
   catalogUrl: ''
 };
 
@@ -260,7 +266,6 @@ const site = {
     <a class="brand" href="#top"><svg viewBox="0 0 36 36"><use href="#bloom"/></svg><span data-brand></span></a>
     <nav><a href="#models" data-text="catalog"></a><a href="#quickstart" data-text="guide"></a><a href="#faq" data-text="faq"></a></nav>
     <div class="controls">
-      <button id="language"><svg><use href="#globe"/></svg><span></span></button>
       <button id="theme"><svg><use href="#moon"/></svg></button>
       <a class="pill ink" data-path="tokens"><span data-text="console"></span><svg><use href="#external"/></svg></a>
     </div>
@@ -457,6 +462,7 @@ claude`};
   const root = document.documentElement;
   const embedded = window.parent !== window;
   root.classList.toggle('embedded', embedded);
+  if (embedded) root.classList.add('iframe-embed');
   root.style.setProperty('--accent', site.accent);
   all('svg:not([viewBox])').forEach(svg => svg.setAttribute('viewBox', '0 0 24 24'));
   all('[data-brand]').forEach(el => el.textContent = site.name);
@@ -471,7 +477,7 @@ claude`};
       step1:'创建 API 密钥', keyHelp:'在主站控制台创建令牌，将它保存到本地环境变量 API_KEY。请勿在网页中填写密钥。',
       create:'前往令牌管理', step2:'确认接口地址', step3:'选择模型 ID', copy:'复制', copied:'已复制',
       manual:'内容已选中，请手动复制', unavailable:'请长按或选中内容复制', placeholder:'示例地址，使用前请替换为你的 API 地址。',
-      theme:'切换明暗主题', language:'Switch to English', copyBase:'复制接口地址',
+      theme:'切换明暗主题', copyBase:'复制接口地址',
       questions:[
         ['在哪里获取 API 密钥？','登录主站，进入控制台的令牌管理，按需要选择分组并创建令牌。请将密钥保存在安全的位置，不要发到聊天群或提交到代码仓库。'],
         ['为什么提示模型不可用？','请核对模型 ID、令牌所属分组和接口类型。相同模型在不同分组的权限可能不同，示例名称不代表账号已经开通。'],
@@ -488,7 +494,7 @@ claude`};
       step1:'Create an API key',keyHelp:'Create a token in the dashboard and save it locally as API_KEY. Never paste your key into this page.',
       create:'Manage tokens',step2:'Check your endpoint',step3:'Choose a model ID',copy:'Copy',copied:'Copied',
       manual:'Text selected. Copy it manually.',unavailable:'Select or long-press the text to copy it.',placeholder:'Replace the example URL with your API endpoint.',
-      theme:'Toggle color theme',language:'切换到中文',copyBase:'Copy endpoint',
+      theme:'Toggle color theme', copyBase:'Copy endpoint',
       questions:[
         ['Where do I get an API key?','Sign in to the dashboard and create a token for your group. Keep it private and out of chat messages and source control.'],
         ['Why is a model unavailable?','Check the exact model ID, token group and API protocol. A sample model may not be enabled for your account.'],
@@ -497,7 +503,7 @@ claude`};
       ]
     }
   };
-  let lang = site.language === 'en' ? 'en' : 'zh';
+  const lang = 'zh';
   const t = key => text[lang][key];
   const element = (tag, label, className) => {
     const node = document.createElement(tag);
@@ -519,16 +525,11 @@ claude`};
     theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme();
   };
-  $('#language').onclick = () => translate(lang === 'zh' ? 'en' : 'zh');
   window.addEventListener('message', ({source, origin, data}) => {
     if (!embedded || source !== window.parent || !origins.has(origin) || !data) return;
     if (['light','dark','auto'].includes(data.themeMode)) {
       theme = data.themeMode;
       applyTheme();
-    }
-    if (typeof data.lang === 'string') {
-      const locale = data.lang.toLowerCase().split(/[-_]/)[0];
-      translate(locale === 'zh' ? 'zh' : 'en');
     }
   });
 
@@ -644,14 +645,11 @@ claude`};
     $('#hint').textContent = (endpoint ? '' : t('placeholder') + ' ') + example.hint;
     all('#tabs button').forEach((button,index) => button.setAttribute('aria-pressed', String(tabs[index] === tab)));
   }
-  function translate(locale) {
-    lang = locale;
-    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  function translate() {
+    root.lang = 'zh-CN';
     document.title = `${site.name} · ${t('title')}${t('accent')}`;
     $('#model-note').dataset.text = endpoint ? 'note' : 'demo';
     all('[data-text]').forEach(el => el.textContent = t(el.dataset.text));
-    $('#language span').textContent = lang === 'zh' ? 'EN' : '中文';
-    $('#language').setAttribute('aria-label',t('language'));
     $('#theme').setAttribute('aria-label',t('theme'));
     $('[data-copy="base"]').setAttribute('aria-label',t('copyBase'));
     const questions = $('#questions');
@@ -692,7 +690,7 @@ claude`};
   });
   applyTheme();
   renderCatalog();
-  translate(lang);
+  translate();
   if (feed) {
     fetch(feed, {credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(5000)})
       .then(response => response.ok ? response.json() : [])
