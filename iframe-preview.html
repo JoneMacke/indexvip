@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New API · iframe 本地联调</title>
+<style>
+  body { margin:0; font:14px system-ui; }
+  header { height:56px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  button { padding:5px; }
+  iframe { width:100%;height:calc(100dvh - 56px);display:block;border:0; }
+</style>
+<header>New API <button data-theme="light">浅色</button><button data-theme="dark">深色</button><button data-lang="zh-CN">中文</button><button data-lang="en-US">EN</button></header>
+<iframe title="Custom Home Page" src="./dist/index.html" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-scripts allow-top-navigation-by-user-activation"></iframe>
+<script>
+  const frame = document.querySelector('iframe');
+  const send = data => frame.contentWindow.postMessage(data, '*');
+  frame.onload = () => { send({themeMode:'light'}); send({lang:'zh-CN'}); };
+  document.querySelectorAll('button').forEach(button => button.onclick = () => {
+    const {theme,lang} = button.dataset;
+    send(theme ? {themeMode:theme} : {lang});
+  });
+</script>
+</html>

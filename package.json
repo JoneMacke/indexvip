@@ -1,11 +1,12 @@
 {
   "name": "indexvip",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
     "build": "node build.mjs",
+    "test": "node build.mjs && node --test template.test.mjs",
     "preview": "node server.mjs dist"
   }
 }
